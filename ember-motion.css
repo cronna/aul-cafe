@@ -1,0 +1,40 @@
+/* The earlier photographic composition, in the café's actual brand colours. */
+.hero{height:min(760px,82svh);min-height:580px;padding:70px 8vw;align-items:center;overflow:hidden}
+.hero-photo img{object-position:center 54%}
+.hero:after{background:linear-gradient(90deg,#160d08b5,transparent 75%),linear-gradient(0deg,#160d08c9,transparent 70%)}
+.hero-copy{max-width:650px}.hero h1{font-size:clamp(64px,6.7vw,96px);line-height:1.02;letter-spacing:-.045em}.hero h1 em{font-weight:400}
+.hero-copy>p:not(.kicker){font-size:16px;line-height:1.8;max-width:30ch;margin-top:22px}.hero .kicker{font-size:12px;margin-bottom:22px}.hero .button{margin-top:25px}
+.header-actions .button{position:relative}.hero-caption{position:absolute;right:6vw;bottom:28px;font-size:12px;color:#f4e5c8}
+/* All motion follows the same deceleration; touch feedback never changes layout. */
+:root{--motion-ease:cubic-bezier(.22,1,.36,1)}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
+.button,.social-link,.nav-toggle,.dialog-close,.mobile-dock>a,.mobile-dock>button,.copy-button,.remove-item,.map-toolbar button,.gallery-controls button,.menu-search button,.brand{transition:scale 160ms var(--motion-ease),background-color 240ms,color 240ms,border-color 240ms,box-shadow 240ms,filter 180ms}
+.button:active,.social-link:active,.nav-toggle:active,.dialog-close:active,.copy-button:active,.remove-item:active,.mobile-dock>a:active,.mobile-dock>button:active,.gallery-controls button:active,.map-toolbar button:active,.menu-search button:active,.brand:active{scale:.96}
+.food-detail{transition:opacity 180ms,translate 240ms var(--motion-ease)}.food-detail:active{opacity:.7;translate:2px 0}
+.dish-stepper{transition:background-color 280ms var(--motion-ease)}.dish-stepper button{transition:scale 150ms,background-color 220ms,border-color 220ms}.dish-stepper button:active{scale:.88}
+.step-count,.dock-count,[data-selection-total],.row-total,#selection-total{display:inline-block}
+.step-minus,.step-count{transition:opacity 220ms var(--motion-ease),transform 260ms var(--motion-ease),visibility 0s 220ms}.dish-stepper[data-active=true] .step-minus,.dish-stepper[data-active=true] .step-count{transition-delay:0s}
+.menu-categories button{transition:background-color 250ms,color 250ms,border-color 250ms,scale 160ms var(--motion-ease)}.menu-categories button:active{scale:.96}
+.menu-search{transition:border-color 220ms,box-shadow 220ms}.menu-search:focus-within{border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.desktop-nav a,.text-link,.footer-bottom>a{position:relative;transition:opacity 200ms,color 200ms}.desktop-nav a:after{content:'';position:absolute;bottom:4px;left:0;right:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform 280ms var(--motion-ease)}.desktop-nav a:hover{text-decoration:none}.desktop-nav a:hover:after,.desktop-nav a:focus-visible:after{transform:scaleX(1)}.text-link:active,.footer-bottom>a:active{opacity:.55}
+.nav-toggle .ui-icon{transition:rotate 300ms var(--motion-ease)}.nav-toggle[aria-expanded=true] .ui-icon{rotate:90deg}
+.nav-panel{transform-origin:top;overflow:hidden}.nav-panel a{transition:translate 220ms,opacity 220ms}.nav-panel a:active{translate:5px 0}
+.detail-dialog{transform-origin:bottom center}.detail-dialog[open]::backdrop{animation:backdrop-in 320ms var(--motion-ease) both}.detail-dialog.is-closing::backdrop{animation:backdrop-out 210ms ease both}
+@keyframes backdrop-in{from{background:#160d0800;backdrop-filter:blur(0)}to{background:#160d08aa;backdrop-filter:blur(4px)}}
+@keyframes backdrop-out{from{background:#160d08aa;backdrop-filter:blur(4px)}to{background:#160d0800;backdrop-filter:blur(0)}}
+.dialog-content{overflow-wrap:break-word}.dialog-close .ui-icon{transition:rotate 260ms var(--motion-ease)}.dialog-close:hover .ui-icon{rotate:90deg}
+.gallery img{transition:filter 350ms,scale 550ms var(--motion-ease)}.gallery figure{overflow:hidden}.gallery-controls button:after{transition:width 320ms var(--motion-ease),left 320ms var(--motion-ease),background 250ms}
+.faq-list details{overflow:hidden}.faq-list summary{transition:color 220ms}.faq-list summary:after{transition:transform 300ms var(--motion-ease)}.faq-list summary:active{color:var(--accent)}
+.map-shield{transition:background-color 240ms}.map-shield:active{background-color:#200f051a}.copy-status{min-height:0}.copy-status:not(:empty){padding-top:8px}
+@media(hover:hover){.button:hover{filter:brightness(1.07)}.social-link:hover{background:#f4e5c814}.food-detail:hover .food-name{text-decoration:underline;text-underline-offset:4px}.gallery figure:hover img{filter:brightness(1.06);scale:1.015}}
+@media(max-width:700px){
+ .site-header{height:76px;padding:9px 22px;gap:10px}.site-header .brand img{width:56px;height:56px}.header-actions{margin-left:auto;gap:4px}.header-actions .button{width:44px;height:44px;min-height:44px;padding:11px;background:transparent;border-color:transparent;color:var(--ink)}.header-actions .button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.header-actions .button .ui-icon{width:20px;height:20px}.nav-toggle{width:44px;min-width:44px;padding:11px}
+ .hero{height:74svh;min-height:540px;max-height:690px;padding:42px 24px;align-items:end}.hero-photo img{object-position:50% center}.hero:after{background:linear-gradient(0deg,#160d08e8, #160d0840 64%,#160d080a)}.hero-copy{max-width:300px}.hero h1{font-size:54px;line-height:1.01;max-width:9ch}.hero .kicker{font-size:11px;margin-bottom:22px}.hero-copy>p:not(.kicker){font-size:14px;line-height:1.8;margin-top:20px;max-width:29ch}.hero .button{margin-top:24px;min-height:50px;padding-inline:25px}.hero-caption{display:none}
+ .qr-entry .site-header{height:76px}.qr-entry .hero{display:none}
+}
+@media(max-width:360px){.site-header{padding-inline:18px;gap:6px}.hero{padding:35px 22px;min-height:510px}.hero h1{font-size:48px}.hero-copy>p:not(.kicker){font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.button:active,.dish-stepper button:active{scale:1}}
+.nav-toggle[aria-expanded=true] .ui-icon{rotate:0deg}.nav-line{transform-origin:12px 12px;transition:transform 300ms var(--motion-ease),opacity 150ms}.nav-line-top{transform:translateY(-6px)}.nav-line-bottom{transform:translateY(6px)}.nav-toggle[aria-expanded=true] .nav-line-top{transform:rotate(45deg)}.nav-toggle[aria-expanded=true] .nav-line-bottom{transform:rotate(-45deg)}.nav-toggle[aria-expanded=true] .nav-line-middle{opacity:0}
+.faq-list summary[aria-expanded=false]:after{transform:rotate(0deg)}.faq-list summary[aria-expanded=true]:after{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.detail-dialog::backdrop{animation:none!important;backdrop-filter:none}.detail-dialog.is-closing::backdrop{background:#160d08aa}}
+.selection-bar{transition:scale 160ms var(--motion-ease),box-shadow 220ms}.selection-bar:active{scale:.985}.contact-phone{transition:opacity 180ms}.contact-phone:active{opacity:.65}
